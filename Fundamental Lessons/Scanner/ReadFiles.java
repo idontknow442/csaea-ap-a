@@ -192,6 +192,113 @@ public class ReadFiles {
             }
         }
         s.close();
+        System.out.println(passingStudents);
         return passingStudents;
      }
-}
+
+// Your Task
+// Write receiptTotal(String filename) that a) prints each item's line cost and b) prints and returns the total (as a double) for the whole receipt.
+// Example output:
+// arduino_uno: 27.5
+// breadboard: 18.75
+// jumper_wires: 15.5
+// servo_motor: 38.0
+// Prints and returns: 454.0 
+// Tools
+// hasNext(), nextLine(), split(" "), Double.parseDouble(), Integer.parseInt(), an accumulator, close()
+
+// The File
+// microcenter_receipt.txt holds one item per line: name, price, quantity. The first four lines:
+// arduino_uno 27.50 1
+// breadboard 6.25 3
+// jumper_wires 7.75 2
+// servo_motor 9.50 4
+// ...  (30 items in all)
+// Multi-word names use underscores, so every line splits into exactly three pieces.
+// Hints
+// There are two ways to solve it: read each line with nextLine() and index into split(" "), or read each token directly with next(), nextDouble(), and nextInt() inside the hasNext() loop.
+// Open a Scanner on the file; set total = 0.0
+// Loop while the file has another line:
+// Read the line and split it at spaces
+// The name is piece 0
+// Parse piece 1 as a double for the price
+// Parse piece 2 as an int for the quantity
+// cost = price * quantity
+// Print the name and the cost
+// Add the cost to total
+// close() the Scanner
+// Return total
+
+// Armaan Singh and Dilshan Singh Challenge 4
+
+    public static double receiptTotal(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        double total = 0.0;
+
+        while (s.hasNext()) {
+            String line = s.nextLine();
+            String[] parts = line.split(" ");
+
+            String name = parts[0];
+            double price = Double.parseDouble(parts[1]);
+            int quantity = Integer.parseInt(parts[2]);
+
+            double cost = price * quantity;
+            System.out.println(name + ": " + cost);
+            total += cost;
+        }
+        s.close();
+        System.out.println("Total: " + total);
+        return total;
+    }
+// Your Task
+
+// Write deadParts(String filename, String category). It reads the file one part at a time (name, category, works) and:
+// a) prints each part as name [category] OK if works is true, or name [category] DEAD if works is false
+// b) adds the name of every part whose category equals() the category given and that doesn't work to an ArrayList<String>
+// c) prints and returns that ArrayList
+// Example output: deadParts("bench_test.txt", "motor")
+// servo_motor [motor] OK
+// piezo_buzzer [sound] DEAD
+// vibration_motor [motor] DEAD
+// neopixel_strip [light] OK
+// ...  (all 30 parts)
+// Prints and returns: [vibration_motor, solenoid]
+// Tools
+// hasNext(), next(), nextBoolean(), equals(), ArrayList, add(), close()
+// The File
+// bench_test.txt holds one part per line: name, category, works. The first four lines:
+// servo_motor motor true
+// piezo_buzzer sound false
+// vibration_motor motor false
+// neopixel_strip light true
+// ...  (30 parts in all)
+// works is always true or false, so nextBoolean() can read it directly.
+
+
+ // Armaan Singh and Dilshan Singh Challenge 5
+
+    public static ArrayList<String> deadParts(String filename, String category) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> deadPartsList = new ArrayList<>();
+
+        while (s.hasNext()) {
+            String name = s.next();
+            String partCategory = s.next();
+            boolean works = s.nextBoolean();
+
+            if (works) {
+                System.out.println(name + " [" + partCategory + "] OK");
+            } else {
+                System.out.println(name + " [" + partCategory + "] DEAD");
+                if (partCategory.equals(category)) {
+                    deadPartsList.add(name);
+                }
+            }
+        }
+        s.close();
+        System.out.println(deadPartsList);
+        return deadPartsList;
+    }
+
+        
